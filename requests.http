@@ -1,0 +1,134 @@
+############################################
+#      AUTH — REGISTRO DE USUARIO
+############################################
+
+POST http://127.0.0.1:5000/auth/register
+Content-Type: application/json
+
+{
+  "nombre": "Carlos",
+  "email": "carlos@example.com",
+  "password": "123456"
+}
+
+
+############################################
+#      AUTH — LOGIN (OBTENER TOKEN)
+############################################
+
+POST http://127.0.0.1:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "carlos@example.com",
+  "password": "123456"
+}
+
+
+############################################
+#   >>> TOKEN JWT <<<
+############################################
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc2NDAzMzU0MSwianRpIjoiNjFmZmJjNDctZWM0My00ZDc3LTllMTgtYWZmNTY4NDZmMWM5IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NjQwMzM1NDEsImNzcmYiOiJlOTkyNmY2Yi1lMWVhLTQ4ZjEtYTI0Mi1jMmJjZGVlZjk4MmUiLCJleHAiOjE3NjQwMzQ0NDF9.z5AwZG8m_UOGMhzjNfCC-gufhiLeC9fsBwE3e48j5VQ
+
+
+############################################
+#      CATEGORÍAS — OBTENER TODAS
+############################################
+
+GET http://127.0.0.1:5000/categorias/
+Authorization: Bearer {{token}}
+
+
+############################################
+#      CATEGORÍAS — CREAR
+############################################
+
+POST http://127.0.0.1:5000/categorias/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Herramientas",
+  "descripcion": "Herramientas varias"
+}
+
+
+############################################
+#      CATEGORÍAS — ACTUALIZAR
+############################################
+
+PUT http://127.0.0.1:5000/categorias/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Herramientas modificadas",
+  "descripcion": "Descripcion actualizada"
+}
+
+
+############################################
+#      CATEGORÍAS — ELIMINAR
+############################################
+
+DELETE http://127.0.0.1:5000/categorias/1
+Authorization: Bearer {{token}}
+
+
+
+
+
+
+
+
+
+
+
+############################################
+#      INSUMOS — OBTENER TODOS
+############################################
+
+GET http://127.0.0.1:5000/insumos/
+Authorization: Bearer {{token}}
+
+
+############################################
+#      INSUMOS — CREAR
+############################################
+
+POST http://127.0.0.1:5000/insumos/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Pala",
+  "descripcion": "Pala grande",
+  "cantidad": 10,
+  "categoria_id": null
+}
+
+
+
+############################################
+#      INSUMOS — ACTUALIZAR
+############################################
+
+PUT http://127.0.0.1:5000/insumos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombre": "Pala reforzada",
+  "descripcion": "Acero reforzado",
+  "cantidad": 20,
+  "categoria_id": null
+}
+
+
+############################################
+#      INSUMOS — ELIMINAR
+############################################
+
+DELETE http://127.0.0.1:5000/insumos/1
+Authorization: Bearer {{token}}

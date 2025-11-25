@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario de Insumos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Dashboard de Inventario</h1>
+    <button onclick="cerrarSesion()" style="float:right; margin-right:20px;">Cerrar Sesión</button>
+</header>
+
+<div class="container">
+
+    <!-- CRUD CATEGORÍAS -->
+    <div class="box">
+        <h2>Categorías</h2>
+
+        <h3>Crear Categoría</h3>
+        <input type="text" id="cat_nombre" placeholder="Nombre">
+        <input type="text" id="cat_desc" placeholder="Descripción">
+        <button onclick="crearCategoria()">Crear Categoría</button>
+
+        <h3>Lista de Categorías</h3>
+        <button onclick="listarCategorias()">Actualizar lista</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaCategorias"></tbody>
+        </table>
+    </div>
+
+    <!-- CRUD INSUMOS -->
+    <div class="box">
+        <h2>Insumos</h2>
+
+        <h3>Crear Insumo</h3>
+        <input type="text" id="ins_nombre" placeholder="Nombre del insumo">
+        <input type="text" id="ins_desc" placeholder="Descripción">
+        <input type="number" id="ins_cant" placeholder="Cantidad">
+        <select id="ins_categoria"></select>
+
+        <button onclick="crearInsumo()">Crear Insumo</button>
+
+        <h3>Lista de Insumos</h3>
+        <button onclick="listarInsumos()">Actualizar lista</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Insumo</th>
+                    <th>Descripción</th>
+                    <th>Cantidad</th>
+                    <th>Categoría</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaInsumos"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>
